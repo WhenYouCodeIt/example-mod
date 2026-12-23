@@ -1,17 +1,14 @@
 {
-	"geode": "$GEODE_VERSION",
+	"geode": "5.11.2",
 	"gd": {
 		"win": "2.2084",
 		"android": "2.2084",
 		"mac": "2.2084",
 		"ios": "2.2084"
 	},
-	"id": "$MOD_ID",
-	"name": "$MOD_NAME",
-	"version": "$MOD_VERSION",
-	"developer": "$MOD_DEVELOPER",
-	"description": "$MOD_DESCRIPTION",
-	"dependencies": {
-		"geode.node-ids": ">=v1.23.3"
-	}
+	"id": "dev.physics-logger",
+	"name": "Physics Logger",
+	"version": "v1.0.0",
+	"developer": "dev",
+	"description": "Logs player physics every tick."
 }
