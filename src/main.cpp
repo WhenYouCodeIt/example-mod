@@ -36,6 +36,23 @@ class $modify(PlayerObject) {
     }
 };
 
+class $modify(DumpLayer, PlayLayer) {
+    void setupHasCompleted() {
+        PlayLayer::setupHasCompleted();
+
+        std::ofstream f(Mod::get()->getSaveDir() / "objects.jsonl");
+        for (auto obj : CCArrayExt<GameObject*>(m_objects)) {
+            auto r = obj->getObjectRect();
+            f << fmt::format(
+                R"({{"uid":{},"id":{},"type":{},"x":{:.9g},"y":{:.9g},"rx":{:.9g},"ry":{:.9g},"w":{:.9g},"h":{:.9g},"radius":{:.9g}}})",
+                obj->m_uniqueID, obj->m_objectID, static_cast<int>(obj->m_objectType),
+                obj->getPositionX(), obj->getPositionY(),
+                r.origin.x, r.origin.y, r.size.width, r.size.height,
+                obj->m_objectRadius) << '\n';
+        }
+    }
+};
+
 class $modify(PlayLayer) {
     void resetLevel() {
         PlayLayer::resetLevel();
