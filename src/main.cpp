@@ -44,11 +44,17 @@ class $modify(DumpLayer, PlayLayer) {
         for (auto obj : CCArrayExt<GameObject*>(m_objects)) {
             auto r = obj->getObjectRect();
             f << fmt::format(
-                R"({{"uid":{},"id":{},"type":{},"x":{:.9g},"y":{:.9g},"rx":{:.9g},"ry":{:.9g},"w":{:.9g},"h":{:.9g},"radius":{:.9g}}})",
+                R"({{"uid":{},"id":{},"type":{},"x":{:.9g},"y":{:.9g},"rx":{:.9g},"ry":{:.9g},"w":{:.9g},"h":{:.9g},"radius":{:.9g},)",
                 obj->m_uniqueID, obj->m_objectID, static_cast<int>(obj->m_objectType),
                 obj->getPositionX(), obj->getPositionY(),
                 r.origin.x, r.origin.y, r.size.width, r.size.height,
-                obj->m_objectRadius) << '\n';
+                obj->m_objectRadius);
+            f << fmt::format(
+                R"("rot":{:.9g},"flipX":{},"flipY":{},"scaleX":{:.9g},"scaleY":{:.9g},"slopeDir":{},"slopeUphill":{},"slopeHazard":{}}})",
+                obj->getRotation(), obj->isFlipX(), obj->isFlipY(),
+                obj->m_scaleX, obj->m_scaleY, obj->m_slopeDirection,
+                static_cast<bool>(obj->m_slopeUphill),
+                static_cast<bool>(obj->m_slopeIsHazard)) << '\n';
         }
     }
 };
